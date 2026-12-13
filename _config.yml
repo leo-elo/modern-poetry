@@ -1,7 +1,7 @@
 title: Modern Poetry
 description: "English 4790 & 4791 - Fall 2024 - Prof. Leonardo Flores"
-baseurl: "/modern-poetry"
-url: ""
+baseurl: "/courses/modern-poetry"
+url: "https://leonardoflores.net"
 
 markdown: kramdown
 permalink: /:slug/

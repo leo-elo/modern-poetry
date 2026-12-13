@@ -26,7 +26,6 @@
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <a href="{{ site.baseurl }}/" class="sidebar-title">{{ site.title }}</a>
-      <p class="sidebar-subtitle">{{ site.description }}</p>
     </div>
     <nav class="sidebar-nav">
       <ul>
@@ -42,6 +41,16 @@
         </li>
         {% endif %}
         {% endfor %}
+        {% if site.data.promos %}
+        <li class="nav-term-header">Course Promos</li>
+        {% for promo in site.data.promos %}
+        <li>
+          <a href="#" class="promo-trigger" data-src="{{ site.baseurl }}/assets/promos/{{ promo.file }}">
+            <span class="nav-title">{{ promo.title }}</span>
+          </a>
+        </li>
+        {% endfor %}
+        {% endif %}
       </ul>
     </nav>
   </aside>
@@ -118,6 +127,30 @@
       overlay.classList.remove('open');
       hamburger.classList.remove('open');
     });
+
+    // Promo modal
+    document.querySelectorAll('.promo-trigger').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('promoImg').src = this.dataset.src;
+        document.getElementById('promoModal').classList.add('active');
+      });
+    });
+    var modal = document.getElementById('promoModal');
+    modal.addEventListener('click', function(e) {
+      if (e.target !== document.getElementById('promoImg')) this.classList.remove('active');
+    });
+    document.getElementById('promoClose').addEventListener('click', function() {
+      document.getElementById('promoModal').classList.remove('active');
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') document.getElementById('promoModal').classList.remove('active');
+    });
   </script>
+
+  <div class="promo-modal" id="promoModal">
+    <button class="promo-modal-close" id="promoClose">&times;</button>
+    <img src="" id="promoImg" alt="Course Promo">
+  </div>
 </body>
 </html>

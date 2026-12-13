@@ -5,8 +5,6 @@ layout: default
   <div class="home-banner-screen"></div>
   <div class="home-banner-content">
     <h1 class="home-title">{{ page.title }}</h1>
-    {% if page.description %}<p class="home-subtitle">{{ page.description }}</p>{% endif %}
-    {% if content and content != "" %}<div class="home-links">{{ content }}</div>{% endif %}
   </div>
 </div>
 
@@ -14,7 +12,11 @@ layout: default
   <div class="visual-path-grid">
     {% for item in site.data.navigation %}
     {% if item.type == "header" %}
+    {% unless item.term == "Resources" %}
     <div class="term-divider">{{ item.term }}</div>
+    {% endunless %}
+    {% elsif item.type == "page" %}
+    {% comment %}Resources — hidden from grid{% endcomment %}
     {% else %}
     <a href="{{ site.baseurl }}/{{ item.slug }}/" class="visual-card{% unless item.banner %} visual-card--no-image{% endunless %}">
       {% if item.banner %}
